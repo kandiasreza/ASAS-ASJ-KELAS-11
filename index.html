@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soal ASJ (Administrasi Sistem Jaringan)</title>
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--tx:#1d1d1b;--mut:#6b6b66;--ac:#2f5fd0;--bd:#dcdcd5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161618;--card:#212124;--tx:#ececea;--mut:#a0a09a;--ac:#7ea3ff;--bd:#37373b}}
+:root[data-theme="dark"]{--bg:#161618;--card:#212124;--tx:#ececea;--mut:#a0a09a;--ac:#7ea3ff;--bd:#37373b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{margin-top:2em;font-size:1.25rem}
+.sub{color:var(--mut);margin:0 0 1em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q{font-weight:600;margin:0 0 8px}
+label{display:block;padding:6px 8px;border-radius:8px;cursor:pointer}
+label:hover{background:var(--bg)}
+textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:8px;padding:8px;background:var(--bg);color:var(--tx);font:inherit}
+#prog{color:var(--mut);margin-top:12px}
+#score{font-size:1.3rem;font-weight:700;margin:16px 0;padding:14px 16px;border:2px solid var(--ac);border-radius:12px;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Soal ASJ (Administrasi Sistem Jaringan)</h1>
+<p class="sub">35 pilihan ganda + 5 esai &middot; Linux server, DHCP, DNS, web, FTP, dan layanan jaringan</p>
+<h2>Bagian A &ndash; Pilihan Ganda</h2>
+<div id="mc"></div>
+<div id="prog"></div>
+<div id="score"></div>
+<h2>Bagian B &ndash; Esai</h2>
+<div id="es"></div>
+</main>
+<script>
+// Format: [pertanyaan, jawaban benar, salah1, salah2, salah3] (opsi diacak otomatis)
+var MC=[
+['ASJ adalah singkatan dari...','Administrasi Sistem Jaringan','Aplikasi Sistem Jaringan','Administrasi Server Jaringan Internet','Analisis Sistem Jaringan'],
+['Distribusi Linux yang umum dipakai untuk server pada pembelajaran ASJ adalah...','Debian','Photoshop','Windows 11','Android'],
+['Perintah untuk melihat alamat IP pada Linux adalah...','ip addr','ipconfig','ipshow','netview'],
+['File konfigurasi interface jaringan pada Debian adalah...','/etc/network/interfaces','/var/www/html','/home/network','/bin/interfaces'],
+['Perintah untuk memperbarui daftar paket pada Debian adalah...','apt update','apt remove','apt clean','apt delete'],
+['Perintah untuk menginstal paket pada Debian adalah...','apt install','apt show','apt hold','apt purge'],
+['Perintah untuk menampilkan isi direktori pada Linux adalah...','ls','cd','rm','mv'],
+['Akun dengan hak akses tertinggi pada Linux disebut...','root','guest','admin-web','user'],
+['Perintah untuk menjalankan ulang sebuah layanan (service) adalah...','systemctl restart','systemctl hide','service delete','restart-now'],
+['Editor teks sederhana yang dijalankan di terminal adalah...','nano','paint','notepad.exe','word'],
+['Direktori tempat sebagian besar file konfigurasi sistem Linux disimpan adalah...','/etc','/tmp','/dev','/mnt'],
+['Paket DHCP server pada Debian adalah...','isc-dhcp-server','bind9','apache2','postfix'],
+['Port standar layanan DNS adalah...','53','80','21','25'],
+['Port standar layanan HTTP adalah...','80','443','22','53'],
+['Port standar layanan HTTPS adalah...','443','80','21','110'],
+['Port standar layanan SSH adalah...','22','21','25','80'],
+['Port standar layanan FTP adalah...','21','22','53','443'],
+['Port standar layanan SMTP (pengiriman email) adalah...','25','80','53','22'],
+['Paket DNS server pada Debian adalah...','bind9','apache2','squid','samba'],
+['Record DNS yang memetakan nama domain ke alamat IPv4 adalah...','A','MX','CNAME','PTR'],
+['Record DNS yang menunjukkan mail server adalah...','MX','A','NS','PTR'],
+['Record DNS yang berfungsi sebagai nama alias adalah...','CNAME','A','MX','SOA'],
+['Zona DNS reverse menggunakan record...','PTR','A','MX','CNAME'],
+['Paket web server yang umum dipakai pada Debian adalah...','apache2','bind9','isc-dhcp-server','postfix'],
+['Direktori default dokumen web Apache pada Debian adalah...','/var/www/html','/etc/apache','/root/web','/usr/bin/html'],
+['Layanan untuk remote access ke server secara aman melalui terminal adalah...','SSH','FTP','HTTP','DHCP'],
+['FTP server berfungsi untuk...','Mentransfer file antara client dan server','Menerjemahkan nama domain','Memberi IP otomatis','Mengirim email'],
+['Samba digunakan untuk...','Berbagi file antara Linux dan Windows','Menerjemahkan domain','Membuat VPN','Mengirim email'],
+['Aplikasi proxy server yang populer pada Linux adalah...','Squid','Apache','BIND','Postfix'],
+['Perangkat lunak firewall bawaan Linux yang mengatur penyaringan paket adalah...','iptables','nano','squid','bind9'],
+['Paket mail server (MTA) yang umum dipakai pada Debian adalah...','postfix','bind9','apache2','samba'],
+['VPN berfungsi untuk...','Membuat jaringan privat yang aman melalui jaringan publik','Mempercepat prosesor','Menerjemahkan domain','Memberi IP otomatis'],
+['Perintah untuk mengubah hak akses file pada Linux adalah...','chmod','chown-ip','mkdir','ping'],
+['Perintah untuk menguji resolusi nama domain (DNS) adalah...','nslookup','mkdir','chmod','nano'],
+['Perintah untuk menyalin file pada Linux adalah...','cp','mv','rm','ls']
+];
+var ES=[
+'Jelaskan langkah-langkah instalasi Debian server (mode teks) pada mesin virtual!',
+'Jelaskan konfigurasi DHCP server pada Debian: paket yang dipasang, file konfigurasi, dan parameter pentingnya (subnet, range IP, gateway, DNS)!',
+'Jelaskan fungsi DNS server dan langkah konfigurasi zona forward dan reverse menggunakan BIND9!',
+'Jelaskan langkah instalasi dan konfigurasi web server Apache untuk menampilkan halaman web sederhana, termasuk pembuatan virtual host!',
+'Jelaskan fungsi SSH dan FTP server, perbedaan keduanya, serta langkah pengujiannya dari komputer client!'
+];
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var L='ABCD',mc=document.getElementById('mc'),es=document.getElementById('es'),prog=document.getElementById('prog'),done=false;
+MC.forEach(function(m,i){
+ var c=document.createElement('div');c.className='card';
+ var q=document.createElement('p');q.className='q';q.textContent=(i+1)+'. '+m[0];c.appendChild(q);
+ sh(m.slice(1).map(function(t,k){return{t:t,ok:k===0}})).forEach(function(o,k){
+  var l=document.createElement('label');l.dataset.ok=o.ok?'1':'0';
+  var r=document.createElement('input');r.type='radio';r.name='q'+i;
+  var s=document.createElement('span');s.textContent=' '+L[k]+'. '+o.t;
+  l.appendChild(r);l.appendChild(s);c.appendChild(l)});
+ mc.appendChild(c)});
+ES.forEach(function(e,i){
+ var c=document.createElement('div');c.className='card';
+ var q=document.createElement('p');q.className='q';q.textContent=(i+1)+'. '+e;
+ var t=document.createElement('textarea');t.placeholder='Tulis jawabanmu di sini...';
+ c.appendChild(q);c.appendChild(t);es.appendChild(c)});
+function upd(){
+ if(done)return;
+ var a=0;for(var i=0;i<MC.length;i++){if(mc.querySelector('input[name="q'+i+'"]:checked'))a++}
+ prog.textContent='Terjawab: '+a+' / '+MC.length+' (nilai muncul otomatis setelah semua soal pilihan ganda dijawab)';
+ if(a<MC.length)return;
+ done=true;var n=0;
+ mc.querySelectorAll('label').forEach(function(l){var x=l.querySelector('input');if(x.checked&&l.dataset.ok==='1')n++;x.disabled=true});
+ var s=document.getElementById('score');
+ s.textContent='Nilai pilihan ganda: '+Math.round(n/MC.length*100)+' ('+n+' dari '+MC.length+' benar). Esai dinilai secara terpisah.';
+ s.style.display='block';prog.style.display='none';s.scrollIntoView({behavior:'smooth',block:'center'})}
+mc.addEventListener('change',upd);upd();
+</script>
+</body>
+</html>
